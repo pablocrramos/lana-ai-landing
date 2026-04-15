@@ -8,17 +8,17 @@ const items = [
   {
     icon: Clock3,
     title: "Conciliación interminable",
-    body: "La conciliación SAT vs. contabilidad toma horas cada mes.",
+    body: "Cruzar CFDIs recibidos contra la balanza, mes tras mes. Horas que se repiten sin que nadie las recupere.",
   },
   {
     icon: ShieldAlert,
-    title: "Riesgo de cumplimiento",
-    body: "Los errores de cumplimiento fiscal tienen consecuencias graves.",
+    title: "El SAT no perdona",
+    body: "Un complemento mal timbrado, una DIOT incompleta, un acuse que no llega: el SAT cruza información con todos.",
   },
   {
     icon: Wrench,
-    title: "Herramientas genéricas",
-    body: "Los despachos contables no tienen herramientas diseñadas para ellos.",
+    title: "Software detenido en 2005",
+    body: "CONTPAQi y Aspel lideran por inercia. Los despachos modernos piden más que menús de doscientas opciones.",
   },
 ];
 
@@ -31,9 +31,9 @@ export function Problems() {
             eyebrow="01 · Por qué existe LanaAI"
             title={
               <>
-                Tres fricciones que definen la contabilidad en México{" "}
-                <span className="text-chalk-2">—</span> y cuestan dinero todos
-                los meses.
+                Tres fricciones que definen el cierre de mes en México{" "}
+                <span className="text-chalk-2">—</span> y cuestan horas, cada
+                mes.
               </>
             }
           />

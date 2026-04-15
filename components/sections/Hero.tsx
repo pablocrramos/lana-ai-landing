@@ -59,7 +59,7 @@ export function Hero() {
           >
             Contabilidad inteligente.
             <br />
-            <span className="text-chalk-2">Respaldada por expertos,</span>
+            <span className="text-chalk-2">Respaldada por contadores,</span>
             <br />
             <em className="italic text-lime">potenciada por IA.</em>
           </motion.h1>
@@ -70,8 +70,8 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="mt-[var(--space-stack-lg)] max-w-2xl text-[length:var(--text-lead)] leading-[var(--leading-body)] text-chalk-2"
           >
-            La contabilidad en México es lenta, manual y propensa a errores.
-            LanaAI lo está cambiando.
+            Automatizamos lo repetitivo — CFDIs, conciliación, complementos —
+            para que el contador haga el trabajo que realmente importa.
           </motion.p>
 
           <motion.div

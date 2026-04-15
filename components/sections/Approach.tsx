@@ -7,17 +7,17 @@ const steps = [
   {
     n: "01",
     title: "Conectamos",
-    body: "Con tus sistemas contables (CONTPAQi, Aspel, SAT).",
+    body: "Con CONTPAQi, Aspel, el SAT y tus bancos. Sin exportar layouts ni subir XMLs a mano.",
   },
   {
     n: "02",
     title: "Analizamos",
-    body: "La IA detecta inconsistencias y genera alertas.",
+    body: "La IA lee cada CFDI, cruza movimientos bancarios, detecta inconsistencias y anticipa obligaciones.",
   },
   {
     n: "03",
     title: "Validamos",
-    body: "Un contador experto valida y actúa — tú solo apruebas.",
+    body: "Un contador revisa, ajusta y firma. Tú apruebas — con el trabajo ya hecho.",
   },
 ];
 

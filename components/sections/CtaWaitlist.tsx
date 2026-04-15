@@ -29,7 +29,8 @@ export function CtaWaitlist() {
                 México.
               </h2>
               <p className="mt-5 text-[length:var(--text-body-lg)] text-chalk-2">
-                Sé de los primeros en probarlo.
+                Los primeros despachos y PYMES ya están en la lista. Déjanos tu
+                correo y te avisamos antes que a nadie.
               </p>
 
               <div className="mt-[var(--space-stack-xl)] max-w-xl mx-auto">

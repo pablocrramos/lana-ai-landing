@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "LanaAI",
     description:
-      "Contabilidad inteligente. Respaldada por expertos, potenciada por IA.",
+      "Contabilidad inteligente. Respaldada por contadores, potenciada por IA.",
     locale: "es_MX",
     type: "website",
   },

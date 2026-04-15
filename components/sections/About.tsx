@@ -4,9 +4,9 @@ import { Container } from "@/components/layout/Container";
 import { FadeInOnScroll } from "@/components/motion/FadeInOnScroll";
 
 const badges = [
-  "Fundado por hermanos",
-  "Contabilidad + Tecnología",
-  "Hecho en México, para México",
+  "Experiencia en despacho",
+  "Contabilidad + código",
+  "Pensado para la realidad del SAT",
 ];
 
 export function About() {
@@ -27,10 +27,9 @@ export function About() {
 
         <FadeInOnScroll delay={0.1}>
           <p className="mt-[var(--space-stack-xl)] text-[length:var(--text-body-lg)] leading-[var(--leading-body)] text-chalk-1">
-            Somos dos hermanos: uno con años de experiencia contable en el
-            terreno, otro construyendo software. Unimos esas dos disciplinas
-            para resolver la realidad fiscal mexicana — la que se vive todos
-            los días en despachos, entre CFDIs y cierres de mes.
+            Somos dos hermanos. Uno pasó años dentro de despachos contables
+            mexicanos; el otro construyendo software. LanaAI es lo que nos
+            hubiera gustado tener cuando se acercaba el día 17 de cada mes.
           </p>
         </FadeInOnScroll>
 

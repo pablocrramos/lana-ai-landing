@@ -27,8 +27,8 @@ export function Footer() {
               Lana<span className="text-lime">·</span>AI
             </div>
             <p className="mt-3 max-w-md text-sm leading-[var(--leading-body)] text-chalk-2">
-              Contabilidad inteligente. Respaldada por expertos, potenciada por
-              IA.
+              Contabilidad inteligente. Respaldada por contadores, potenciada
+              por IA.
             </p>
           </div>
 
