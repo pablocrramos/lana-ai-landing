@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { Container } from "@/components/layout/Container";
+import { Button } from "@/components/ui/Button";
 import { clsx } from "@/lib/clsx";
 
 const links = [
@@ -19,50 +20,40 @@ export function Nav() {
     <header
       className={clsx(
         "fixed top-0 inset-x-0 z-50",
-        "bg-ink-1/72 backdrop-blur-xl",
-        "border-b border-ink-4/60",
+        "bg-surface-0/75 backdrop-blur-xl",
+        "border-b border-line",
       )}
     >
       <Container>
         <div className="h-16 flex items-center justify-between">
           <Link
             href="#top"
-            className="font-display text-2xl leading-none tracking-[var(--tracking-tighter)] text-chalk-0"
+            aria-label="LanaAI"
+            className="font-display text-2xl leading-none text-ink-0 tracking-[var(--tracking-tighter)]"
           >
-            Lana<em className="not-italic text-lime">·</em>AI
+            lana<span className="italic text-ink-2">/</span>ai
           </Link>
 
-          <nav className="hidden md:flex items-center gap-10">
+          <nav className="hidden md:flex items-center gap-8">
             {links.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                className={clsx(
-                  "text-sm text-chalk-2 transition-colors duration-[var(--duration-fast)]",
-                  "hover:text-chalk-0",
-                )}
+                className="text-[length:var(--text-body-sm)] text-ink-2 hover:text-ink-0 transition-colors duration-[var(--duration-fast)]"
               >
                 {l.label}
               </a>
             ))}
-            <a
-              href="#contacto"
-              className={clsx(
-                "inline-flex items-center rounded-[var(--radius-pill)]",
-                "bg-lime text-ink-0 px-4 py-2 text-sm font-medium",
-                "transition-transform duration-[var(--duration-fast)]",
-                "hover:-translate-y-[1px]",
-              )}
-            >
+            <Button href="#contacto" variant="accent" size="sm">
               Acceso anticipado
-            </a>
+            </Button>
           </nav>
 
           <button
             type="button"
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={open}
-            className="md:hidden text-chalk-0"
+            className="md:hidden text-ink-0"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X size={22} /> : <Menu size={22} />}
@@ -71,26 +62,28 @@ export function Nav() {
       </Container>
 
       {open && (
-        <div className="md:hidden border-t border-ink-4/60 bg-ink-1">
+        <div className="md:hidden border-t border-line bg-surface-0">
           <Container>
-            <div className="py-4 flex flex-col gap-4">
+            <div className="py-5 flex flex-col gap-4">
               {links.map((l) => (
                 <a
                   key={l.href}
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="text-base text-chalk-2 hover:text-chalk-0"
+                  className="text-base text-ink-1 hover:text-ink-0"
                 >
                   {l.label}
                 </a>
               ))}
-              <a
+              <Button
                 href="#contacto"
+                variant="accent"
+                size="sm"
                 onClick={() => setOpen(false)}
-                className="inline-flex items-center justify-center rounded-[var(--radius-pill)] bg-lime text-ink-0 px-4 py-2 text-sm font-medium"
+                className="self-start"
               >
                 Acceso anticipado
-              </a>
+              </Button>
             </div>
           </Container>
         </div>

@@ -5,7 +5,6 @@ type Props = {
   id?: string;
   children: ReactNode;
   bordered?: boolean;
-  size?: "default" | "lg";
   className?: string;
 };
 
@@ -13,7 +12,6 @@ export function Section({
   id,
   children,
   bordered = true,
-  size = "default",
   className,
 }: Props) {
   return (
@@ -21,10 +19,8 @@ export function Section({
       id={id}
       className={clsx(
         "relative",
-        bordered && "border-t border-ink-4/60",
-        size === "lg"
-          ? "py-[var(--space-section-y)] lg:py-[var(--space-section-y-lg)]"
-          : "py-[var(--space-section-y)] lg:py-[var(--space-section-y-lg)]",
+        bordered && "border-t border-line",
+        "py-[var(--space-section-y)] lg:py-[var(--space-section-y-lg)]",
         className,
       )}
     >

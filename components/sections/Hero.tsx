@@ -2,73 +2,48 @@
 
 import { motion } from "framer-motion";
 import { Container } from "@/components/layout/Container";
-import { WaitlistForm } from "@/components/forms/WaitlistForm";
+import { AuroraRibbon } from "@/components/decor/AuroraRibbon";
+import { Button } from "@/components/ui/Button";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { WHATSAPP_URL } from "@/lib/constants";
 
 export function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden pt-36 pb-[var(--space-section-y)] lg:pt-48 lg:pb-[var(--space-section-y-lg)]"
+      className="relative overflow-hidden pt-28 lg:pt-36 pb-0"
     >
-      {/* ambient lime glow, top-right */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-40 -right-48 h-[640px] w-[640px] rounded-full blur-[120px] opacity-40"
-        style={{
-          background:
-            "radial-gradient(closest-side, rgba(196,255,62,0.55), transparent 72%)",
-        }}
-      />
-
-      {/* hairline dataflow */}
-      <svg
-        aria-hidden
-        className="pointer-events-none absolute inset-0 w-full h-full opacity-[0.12]"
-        viewBox="0 0 800 400"
-        preserveAspectRatio="none"
-      >
-        <motion.path
-          d="M0,300 C150,260 250,340 400,280 C550,220 650,320 800,260"
-          stroke="var(--color-lime)"
-          strokeWidth="1"
-          fill="none"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
-        />
-      </svg>
-
       <Container>
-        <div className="relative">
+        <div className="relative mx-auto max-w-hero text-center">
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="flex items-center gap-3 font-mono text-[length:var(--text-eyebrow)] uppercase tracking-[var(--tracking-eyebrow)] text-chalk-2"
+            className="flex justify-center"
           >
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-lime" />
-            Pre-lanzamiento · México
+            <Eyebrow>Pre-lanzamiento · México</Eyebrow>
           </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-[var(--space-stack-xl)] font-display text-[length:var(--text-h1)] lg:text-[length:var(--text-h1-lg)] leading-[var(--leading-display)] tracking-[var(--tracking-tighter)] text-chalk-0 max-w-5xl"
+            transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-8 font-display font-normal text-ink-0 text-[length:var(--text-h1)] sm:text-[length:var(--text-h1-lg)] lg:text-[length:var(--text-hero-lg)] leading-[var(--leading-display)] tracking-[var(--tracking-tighter)]"
           >
             Contabilidad inteligente.
             <br />
-            <span className="text-chalk-2">Respaldada por contadores,</span>
+            <span className="text-ink-2">Respaldada por contadores,</span>
             <br />
-            <em className="italic text-lime">potenciada por IA.</em>
+            <span className="marker">
+              <span className="italic">potenciada por IA.</span>
+            </span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-[var(--space-stack-lg)] max-w-2xl text-[length:var(--text-lead)] leading-[var(--leading-body)] text-chalk-2"
+            transition={{ duration: 0.75, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-7 mx-auto max-w-xl text-[length:var(--text-body-lg)] leading-[var(--leading-body)] text-ink-2"
           >
             Automatizamos lo repetitivo — CFDIs, conciliación, complementos —
             para que el contador haga el trabajo que realmente importa.
@@ -77,30 +52,33 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-[var(--space-stack-xl)] max-w-xl"
+            transition={{ duration: 0.75, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-5"
           >
-            <WaitlistForm />
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.45 }}
-            className="mt-[var(--space-stack-md)] text-sm text-chalk-2"
-          >
-            O{" "}
+            <Button href="#contacto" variant="primary">
+              Acceso anticipado
+            </Button>
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-chalk-0 underline decoration-lime decoration-2 underline-offset-[6px] hover:text-lime transition-colors"
+              className="text-[length:var(--text-body-sm)] text-ink-2 underline underline-offset-[6px] decoration-line-strong hover:text-ink-0 hover:decoration-ink-0 transition-colors"
             >
-              escríbenos por WhatsApp →
+              O escríbenos por WhatsApp →
             </a>
-          </motion.p>
+          </motion.div>
         </div>
       </Container>
+
+      {/* aurora ribbon anchored to the bottom of the hero */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.6, delay: 0.4, ease: "easeOut" }}
+        className="relative mt-16 lg:mt-24"
+      >
+        <AuroraRibbon />
+      </motion.div>
     </section>
   );
 }

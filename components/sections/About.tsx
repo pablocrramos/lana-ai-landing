@@ -15,18 +15,18 @@ export function About() {
       <Container prose>
         <FadeInOnScroll>
           <SectionHeader
-            eyebrow="03 · Nosotros"
+            eyebrow="Nosotros"
             title={
               <>
                 Un equipo pequeño construyendo desde México,{" "}
-                <span className="italic text-lime">para México.</span>
+                <span className="italic text-ink-1">para México.</span>
               </>
             }
           />
         </FadeInOnScroll>
 
         <FadeInOnScroll delay={0.1}>
-          <p className="mt-[var(--space-stack-xl)] text-[length:var(--text-body-lg)] leading-[var(--leading-body)] text-chalk-1">
+          <p className="mt-[var(--space-stack-xl)] text-[length:var(--text-body-lg)] leading-[var(--leading-body)] text-ink-2">
             Somos dos hermanos. Uno pasó años dentro de despachos contables
             mexicanos; el otro construyendo software. LanaAI es lo que nos
             hubiera gustado tener cuando se acercaba el día 17 de cada mes.
@@ -38,7 +38,7 @@ export function About() {
             {badges.map((b) => (
               <li
                 key={b}
-                className="rounded-[var(--radius-pill)] border border-ink-4/60 bg-ink-2 px-3.5 py-1.5 text-sm text-chalk-2"
+                className="rounded-[var(--radius-pill)] border border-line bg-surface-1 px-3.5 py-1.5 text-[length:var(--text-body-sm)] text-ink-2"
               >
                 {b}
               </li>

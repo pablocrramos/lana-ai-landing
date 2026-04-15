@@ -19,33 +19,33 @@ function LinkedinIcon({ size = 18 }: { size?: number }) {
 
 export function Footer() {
   return (
-    <footer className="border-t border-ink-4/60 py-[var(--space-stack-2xl)]">
+    <footer className="border-t border-line py-[var(--space-stack-2xl)]">
       <Container>
         <div className="flex flex-col gap-[var(--space-stack-xl)] md:flex-row md:items-end md:justify-between">
           <div>
-            <div className="font-display text-3xl tracking-[var(--tracking-tighter)] text-chalk-0">
-              Lana<span className="text-lime">·</span>AI
+            <div className="font-display text-3xl leading-none tracking-[var(--tracking-tighter)] text-ink-0">
+              lana<span className="italic text-ink-2">/</span>ai
             </div>
-            <p className="mt-3 max-w-md text-sm leading-[var(--leading-body)] text-chalk-2">
+            <p className="mt-3 max-w-md text-[length:var(--text-body-sm)] leading-[var(--leading-body)] text-ink-2">
               Contabilidad inteligente. Respaldada por contadores, potenciada
               por IA.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 text-sm text-chalk-2">
-            <a href="#" className="hover:text-chalk-0 transition-colors">
+          <div className="flex flex-wrap items-center gap-5 text-[length:var(--text-body-sm)] text-ink-2">
+            <a href="#" className="hover:text-ink-0 transition-colors">
               Aviso de privacidad
             </a>
-            <a href="#" className="hover:text-chalk-0 transition-colors">
+            <a href="#" className="hover:text-ink-0 transition-colors">
               Términos
             </a>
-            <span className="h-4 w-px bg-ink-4" aria-hidden />
+            <span className="h-4 w-px bg-line-strong" aria-hidden />
             <a
               href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="hover:text-chalk-0 transition-colors"
+              className="hover:text-ink-0 transition-colors"
             >
               <LinkedinIcon size={18} />
             </a>
@@ -54,14 +54,14 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
-              className="hover:text-chalk-0 transition-colors"
+              className="hover:text-ink-0 transition-colors"
             >
               <MessageCircle size={18} strokeWidth={1.75} />
             </a>
           </div>
         </div>
 
-        <div className="mt-[var(--space-stack-2xl)] flex flex-col gap-2 font-mono text-xs uppercase tracking-[var(--tracking-eyebrow)] text-chalk-3 md:flex-row md:justify-between">
+        <div className="mt-[var(--space-stack-2xl)] flex flex-col gap-2 font-sans text-[length:var(--text-micro)] uppercase tracking-[var(--tracking-button)] text-ink-3 md:flex-row md:justify-between">
           <span>© 2026 LanaAI</span>
           <span>Hecho en México</span>
         </div>

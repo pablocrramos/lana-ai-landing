@@ -28,33 +28,27 @@ export function Problems() {
       <Container>
         <FadeInOnScroll>
           <SectionHeader
-            eyebrow="01 · Por qué existe LanaAI"
+            eyebrow="Por qué existe LanaAI"
             title={
               <>
-                Tres fricciones que definen el cierre de mes en México{" "}
-                <span className="text-chalk-2">—</span> y cuestan horas, cada
-                mes.
+                Tres fricciones que definen el cierre de mes{" "}
+                <span className="italic text-ink-1">en México.</span>
               </>
             }
           />
         </FadeInOnScroll>
 
         <div className="mt-[var(--space-stack-2xl)] grid grid-cols-1 md:grid-cols-3 gap-[var(--space-gutter)]">
-          {items.map((it, i) => (
-            <FadeInOnScroll key={it.title} delay={i * 0.08}>
-              <article className="group h-full rounded-[var(--radius-lg)] border border-ink-4/60 bg-ink-2 p-7 transition-colors duration-[var(--duration-base)] hover:border-lime-edge">
-                <div className="flex items-center justify-between">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-ink-3 text-lime">
-                    <it.icon size={18} strokeWidth={1.75} />
-                  </div>
-                  <span className="font-mono text-xs text-chalk-3">
-                    0{i + 1}
-                  </span>
+          {items.map((it) => (
+            <FadeInOnScroll key={it.title}>
+              <article className="group h-full rounded-[var(--radius-md)] border border-line bg-surface-1 p-7 transition-colors duration-[var(--duration-base)] hover:border-line-strong hover:bg-surface-2">
+                <div className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] bg-surface-0 border border-line text-ink-1">
+                  <it.icon size={16} strokeWidth={1.75} />
                 </div>
-                <h3 className="mt-6 font-display text-[length:var(--text-h3)] leading-[var(--leading-tight)] tracking-[var(--tracking-tight)] text-chalk-0">
+                <h3 className="mt-6 font-display font-normal text-[length:var(--text-h3)] leading-[var(--leading-tight)] tracking-[var(--tracking-tight)] text-ink-0">
                   {it.title}
                 </h3>
-                <p className="mt-3 text-[length:var(--text-body)] leading-[var(--leading-body)] text-chalk-2">
+                <p className="mt-3 text-[length:var(--text-body)] leading-[var(--leading-body)] text-ink-2">
                   {it.body}
                 </p>
               </article>
