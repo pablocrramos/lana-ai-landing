@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LanaAI Landing Page
 
-## Getting Started
+Marketing landing for LanaAI (pre-launch). Next.js 16 App Router, TypeScript, Tailwind CSS v4, Framer Motion, lucide-react.
 
-First, run the development server:
+## Run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## What to replace before shipping
 
-To learn more about Next.js, take a look at the following resources:
+All tunable values live in **`lib/constants.ts`**:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Constant          | Purpose                                                    |
+| ----------------- | ---------------------------------------------------------- |
+| `WAITLIST_EMAIL`  | Target for the waitlist `mailto:` link.                    |
+| `WHATSAPP_NUMBER` | E.164 number (no `+`, no spaces) for `wa.me` links.        |
+| `LINKEDIN_URL`    | Company LinkedIn page.                                     |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Other places to update for launch:
 
-## Deploy on Vercel
+- `app/layout.tsx` — `metadata.metadataBase`, title, description, og image.
+- `public/` — add favicon and og image.
+- `components/sections/Footer.tsx` — replace `#` hrefs on `Aviso de privacidad` / `Términos` when those pages exist.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/page.tsx` — composes the sections.
+- `app/layout.tsx` — root layout, fonts, metadata.
+- `app/globals.css` — Tailwind v4 entry + theme tokens.
+- `components/sections/*` — one file per section (Nav, Hero, Problems, Approach, About, CtaWaitlist, Footer).
+- `components/motion/FadeInOnScroll.tsx` — shared scroll-entrance wrapper.
+- `lib/constants.ts` — single source of truth for external URLs / contact.
+
+## Design tokens
+
+Defined in `app/globals.css` under `:root` and mapped to Tailwind utilities via `@theme inline`:
+
+| CSS variable           | Tailwind class  | Purpose                          |
+| ---------------------- | --------------- | -------------------------------- |
+| `--bg`                 | `bg-bg`         | Page background (near-black)     |
+| `--surface`            | `bg-surface`    | Cards / contrasting surfaces     |
+| `--border-color`       | `border-border` | Subtle borders                   |
+| `--text`               | `text-text`     | Primary text                     |
+| `--text-muted`         | `text-text-muted` | Secondary text                 |
+| `--accent`             | `bg-accent` / `text-accent` | Electric green accent |
+| `--accent-foreground`  | `text-accent-foreground`    | Text on accent       |
+
+Fonts are Space Grotesk (display) + DM Sans (body), loaded via `next/font/google`.
