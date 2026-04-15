@@ -7,17 +7,17 @@ import { CtaWaitlist } from "@/components/sections/CtaWaitlist";
 import { Footer } from "@/components/sections/Footer";
 
 export default function Page() {
-  return (
-    <>
-      <Nav />
-      <main>
-        <Hero />
-        <Problems />
-        <Approach />
-        <About />
-        <CtaWaitlist />
-      </main>
-      <Footer />
-    </>
-  );
+ return (
+  <>
+   <Nav />
+   <main>
+    <Hero />
+    <Problems />
+    <Approach />
+    {/* <About /> */}
+    <CtaWaitlist />
+   </main>
+   <Footer />
+  </>
+ );
 }
