@@ -1,4 +1,5 @@
 import { MessageCircle } from "lucide-react";
+import { Container } from "@/components/layout/Container";
 import { LINKEDIN_URL, WHATSAPP_URL } from "@/lib/constants";
 
 function LinkedinIcon({ size = 18 }: { size?: number }) {
@@ -18,49 +19,53 @@ function LinkedinIcon({ size = 18 }: { size?: number }) {
 
 export function Footer() {
   return (
-    <footer className="border-t border-border py-12">
-      <div className="max-w-content mx-auto px-6 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-        <div>
-          <div className="font-display font-bold text-lg">
-            Lana<span className="text-accent">.</span>AI
+    <footer className="border-t border-ink-4/60 py-[var(--space-stack-2xl)]">
+      <Container>
+        <div className="flex flex-col gap-[var(--space-stack-xl)] md:flex-row md:items-end md:justify-between">
+          <div>
+            <div className="font-display text-3xl tracking-[var(--tracking-tighter)] text-chalk-0">
+              Lana<span className="text-lime">·</span>AI
+            </div>
+            <p className="mt-3 max-w-md text-sm leading-[var(--leading-body)] text-chalk-2">
+              Contabilidad inteligente. Respaldada por expertos, potenciada por
+              IA.
+            </p>
           </div>
-          <p className="mt-2 text-sm text-text-muted max-w-md">
-            Contabilidad inteligente. Respaldada por expertos, potenciada por
-            IA.
-          </p>
+
+          <div className="flex flex-wrap items-center gap-5 text-sm text-chalk-2">
+            <a href="#" className="hover:text-chalk-0 transition-colors">
+              Aviso de privacidad
+            </a>
+            <a href="#" className="hover:text-chalk-0 transition-colors">
+              Términos
+            </a>
+            <span className="h-4 w-px bg-ink-4" aria-hidden />
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="hover:text-chalk-0 transition-colors"
+            >
+              <LinkedinIcon size={18} />
+            </a>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+              className="hover:text-chalk-0 transition-colors"
+            >
+              <MessageCircle size={18} strokeWidth={1.75} />
+            </a>
+          </div>
         </div>
 
-        <div className="flex items-center gap-6 text-sm text-text-muted">
-          <a href="#" className="hover:text-text">
-            Aviso de privacidad
-          </a>
-          <a href="#" className="hover:text-text">
-            Términos
-          </a>
-          <a
-            href={LINKEDIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="hover:text-text"
-          >
-            <LinkedinIcon size={18} />
-          </a>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="WhatsApp"
-            className="hover:text-text"
-          >
-            <MessageCircle size={18} />
-          </a>
+        <div className="mt-[var(--space-stack-2xl)] flex flex-col gap-2 font-mono text-xs uppercase tracking-[var(--tracking-eyebrow)] text-chalk-3 md:flex-row md:justify-between">
+          <span>© 2026 LanaAI</span>
+          <span>Hecho en México</span>
         </div>
-      </div>
-
-      <div className="max-w-content mx-auto px-6 mt-8 text-xs text-text-muted">
-        © 2026 LanaAI. Hecho en México.
-      </div>
+      </Container>
     </footer>
   );
 }

@@ -1,4 +1,7 @@
 import { Clock3, ShieldAlert, Wrench } from "lucide-react";
+import { Section } from "@/components/layout/Section";
+import { SectionHeader } from "@/components/layout/SectionHeader";
+import { Container } from "@/components/layout/Container";
 import { FadeInOnScroll } from "@/components/motion/FadeInOnScroll";
 
 const items = [
@@ -21,28 +24,44 @@ const items = [
 
 export function Problems() {
   return (
-    <section id="soluciones" className="py-24 md:py-32 border-t border-border">
-      <div className="max-w-content mx-auto px-6">
+    <Section id="soluciones">
+      <Container>
         <FadeInOnScroll>
-          <h2 className="font-display font-bold text-3xl md:text-4xl tracking-tight max-w-2xl">
-            Por qué existe LanaAI
-          </h2>
+          <SectionHeader
+            eyebrow="01 · Por qué existe LanaAI"
+            title={
+              <>
+                Tres fricciones que definen la contabilidad en México{" "}
+                <span className="text-chalk-2">—</span> y cuestan dinero todos
+                los meses.
+              </>
+            }
+          />
         </FadeInOnScroll>
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="mt-[var(--space-stack-2xl)] grid grid-cols-1 md:grid-cols-3 gap-[var(--space-gutter)]">
           {items.map((it, i) => (
             <FadeInOnScroll key={it.title} delay={i * 0.08}>
-              <div className="h-full rounded-lg border border-border bg-surface p-6">
-                <it.icon className="text-accent" size={22} />
-                <h3 className="mt-4 font-display font-medium text-lg">
+              <article className="group h-full rounded-[var(--radius-lg)] border border-ink-4/60 bg-ink-2 p-7 transition-colors duration-[var(--duration-base)] hover:border-lime-edge">
+                <div className="flex items-center justify-between">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-ink-3 text-lime">
+                    <it.icon size={18} strokeWidth={1.75} />
+                  </div>
+                  <span className="font-mono text-xs text-chalk-3">
+                    0{i + 1}
+                  </span>
+                </div>
+                <h3 className="mt-6 font-display text-[length:var(--text-h3)] leading-[var(--leading-tight)] tracking-[var(--tracking-tight)] text-chalk-0">
                   {it.title}
                 </h3>
-                <p className="mt-2 text-text-muted">{it.body}</p>
-              </div>
+                <p className="mt-3 text-[length:var(--text-body)] leading-[var(--leading-body)] text-chalk-2">
+                  {it.body}
+                </p>
+              </article>
             </FadeInOnScroll>
           ))}
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

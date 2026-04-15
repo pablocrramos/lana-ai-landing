@@ -1,18 +1,24 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, DM_Sans } from "next/font/google";
+import { Instrument_Serif, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const display = Space_Grotesk({
+const display = Instrument_Serif({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["500", "700"],
+  weight: ["400"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-const body = DM_Sans({
+const sans = Geist({
   subsets: ["latin"],
-  variable: "--font-body",
-  weight: ["400", "500"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const mono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -32,15 +38,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="es-MX"
-      className={`${display.variable} ${body.variable} antialiased`}
+      className={`${display.variable} ${sans.variable} ${mono.variable}`}
     >
-      <body className="bg-bg text-text font-body min-h-screen">{children}</body>
+      <body className="min-h-screen bg-ink-1 text-chalk-1 bg-grain">
+        {children}
+      </body>
     </html>
   );
 }

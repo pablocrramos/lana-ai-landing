@@ -1,68 +1,56 @@
-"use client";
-
-import { useState } from "react";
+import { Section } from "@/components/layout/Section";
+import { Container } from "@/components/layout/Container";
 import { FadeInOnScroll } from "@/components/motion/FadeInOnScroll";
-import { buildWaitlistMailto, WHATSAPP_URL } from "@/lib/constants";
+import { WaitlistForm } from "@/components/forms/WaitlistForm";
+import { WHATSAPP_URL } from "@/lib/constants";
 
 export function CtaWaitlist() {
-  const [email, setEmail] = useState("");
-
-  const onSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    window.location.href = buildWaitlistMailto(email || undefined);
-  };
-
   return (
-    <section id="contacto" className="py-24 md:py-32 border-t border-border">
-      <div className="max-w-content mx-auto px-6">
+    <Section id="contacto">
+      <Container>
         <FadeInOnScroll>
-          <div className="rounded-2xl border border-accent/40 bg-surface p-8 md:p-12 text-center">
-            <h2 className="font-display font-bold text-3xl md:text-4xl tracking-tight max-w-3xl mx-auto">
-              Estamos construyendo algo importante para los contadores de
-              México.
-            </h2>
-            <p className="mt-4 text-lg text-text-muted">
-              Sé de los primeros en probarlo.
-            </p>
+          <div className="relative overflow-hidden rounded-[var(--radius-xl)] border border-lime-edge bg-ink-2 p-8 md:p-14">
+            {/* subtle lime wash */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -top-24 -right-24 h-[420px] w-[420px] rounded-full blur-[100px]"
+              style={{
+                background:
+                  "radial-gradient(closest-side, rgba(196,255,62,0.20), transparent 70%)",
+              }}
+            />
 
-            <form
-              onSubmit={onSubmit}
-              className="mt-8 flex flex-col sm:flex-row gap-3 max-w-xl mx-auto"
-            >
-              <label htmlFor="cta-email" className="sr-only">
-                Correo electrónico
-              </label>
-              <input
-                id="cta-email"
-                type="email"
-                required
-                placeholder="tu@correo.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="flex-1 rounded-md bg-bg border border-border px-4 py-3 text-text placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-accent"
-              />
-              <button
-                type="submit"
-                className="rounded-md bg-accent text-accent-foreground px-6 py-3 font-medium hover:opacity-90 transition"
-              >
-                Quiero acceso anticipado
-              </button>
-            </form>
+            <div className="relative max-w-3xl mx-auto text-center">
+              <div className="font-mono text-[length:var(--text-eyebrow)] uppercase tracking-[var(--tracking-eyebrow)] text-lime">
+                04 · Acceso anticipado
+              </div>
+              <h2 className="mt-6 font-display text-[length:var(--text-h2)] lg:text-[length:var(--text-h2-lg)] leading-[var(--leading-display)] tracking-[var(--tracking-tighter)] text-chalk-0">
+                Estamos construyendo algo importante para los contadores de
+                México.
+              </h2>
+              <p className="mt-5 text-[length:var(--text-body-lg)] text-chalk-2">
+                Sé de los primeros en probarlo.
+              </p>
 
-            <p className="mt-6 text-sm text-text-muted">
-              ¿Prefieres WhatsApp?{" "}
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-text underline decoration-accent underline-offset-4 hover:text-accent"
-              >
-                Escríbenos →
-              </a>
-            </p>
+              <div className="mt-[var(--space-stack-xl)] max-w-xl mx-auto">
+                <WaitlistForm variant="on-surface" />
+              </div>
+
+              <p className="mt-[var(--space-stack-lg)] text-sm text-chalk-2">
+                ¿Prefieres WhatsApp?{" "}
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-chalk-0 underline decoration-lime decoration-2 underline-offset-[6px] hover:text-lime transition-colors"
+                >
+                  Escríbenos →
+                </a>
+              </p>
+            </div>
           </div>
         </FadeInOnScroll>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

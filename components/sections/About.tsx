@@ -1,3 +1,6 @@
+import { Section } from "@/components/layout/Section";
+import { SectionHeader } from "@/components/layout/SectionHeader";
+import { Container } from "@/components/layout/Container";
 import { FadeInOnScroll } from "@/components/motion/FadeInOnScroll";
 
 const badges = [
@@ -8,35 +11,42 @@ const badges = [
 
 export function About() {
   return (
-    <section id="nosotros" className="py-24 md:py-32 border-t border-border">
-      <div className="max-w-3xl mx-auto px-6">
+    <Section id="nosotros">
+      <Container prose>
         <FadeInOnScroll>
-          <h2 className="font-display font-bold text-3xl md:text-4xl tracking-tight">
-            Nosotros
-          </h2>
+          <SectionHeader
+            eyebrow="03 · Nosotros"
+            title={
+              <>
+                Un equipo pequeño construyendo desde México,{" "}
+                <span className="italic text-lime">para México.</span>
+              </>
+            }
+          />
         </FadeInOnScroll>
 
         <FadeInOnScroll delay={0.1}>
-          <p className="mt-6 text-lg text-text-muted leading-relaxed">
-            Somos un equipo pequeño de dos hermanos construyendo LanaAI desde
-            México. Combinamos experiencia contable con tecnología, para
-            resolver la realidad fiscal mexicana.
+          <p className="mt-[var(--space-stack-xl)] text-[length:var(--text-body-lg)] leading-[var(--leading-body)] text-chalk-1">
+            Somos dos hermanos: uno con años de experiencia contable en el
+            terreno, otro construyendo software. Unimos esas dos disciplinas
+            para resolver la realidad fiscal mexicana — la que se vive todos
+            los días en despachos, entre CFDIs y cierres de mes.
           </p>
         </FadeInOnScroll>
 
         <FadeInOnScroll delay={0.2}>
-          <div className="mt-8 flex flex-wrap gap-2">
+          <ul className="mt-[var(--space-stack-xl)] flex flex-wrap gap-2">
             {badges.map((b) => (
-              <span
+              <li
                 key={b}
-                className="rounded-full border border-border bg-surface px-3 py-1 text-sm text-text-muted"
+                className="rounded-[var(--radius-pill)] border border-ink-4/60 bg-ink-2 px-3.5 py-1.5 text-sm text-chalk-2"
               >
                 {b}
-              </span>
+              </li>
             ))}
-          </div>
+          </ul>
         </FadeInOnScroll>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

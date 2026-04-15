@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { Container } from "@/components/layout/Container";
+import { clsx } from "@/lib/clsx";
 
 const links = [
   { href: "#nosotros", label: "Nosotros" },
@@ -14,63 +16,83 @@ export function Nav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-bg/70 backdrop-blur border-b border-border">
-      <div className="max-w-content mx-auto px-6 h-16 flex items-center justify-between">
-        <Link
-          href="#top"
-          className="font-display font-bold text-xl tracking-tight"
-        >
-          Lana<span className="text-accent">.</span>AI
-        </Link>
-
-        <nav className="hidden md:flex items-center gap-8">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-sm text-text-muted hover:text-text transition-colors"
-            >
-              {l.label}
-            </a>
-          ))}
-          <a
-            href="#contacto"
-            className="inline-flex items-center rounded-md bg-accent text-accent-foreground px-4 py-2 text-sm font-medium hover:opacity-90 transition"
+    <header
+      className={clsx(
+        "fixed top-0 inset-x-0 z-50",
+        "bg-ink-1/72 backdrop-blur-xl",
+        "border-b border-ink-4/60",
+      )}
+    >
+      <Container>
+        <div className="h-16 flex items-center justify-between">
+          <Link
+            href="#top"
+            className="font-display text-2xl leading-none tracking-[var(--tracking-tighter)] text-chalk-0"
           >
-            Solicitar acceso anticipado
-          </a>
-        </nav>
+            Lana<em className="not-italic text-lime">·</em>AI
+          </Link>
 
-        <button
-          aria-label={open ? "Cerrar menú" : "Abrir menú"}
-          className="md:hidden text-text"
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
-      </div>
-
-      {open && (
-        <div className="md:hidden border-t border-border bg-bg">
-          <div className="max-w-content mx-auto px-6 py-4 flex flex-col gap-4">
+          <nav className="hidden md:flex items-center gap-10">
             {links.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                onClick={() => setOpen(false)}
-                className="text-base text-text-muted hover:text-text"
+                className={clsx(
+                  "text-sm text-chalk-2 transition-colors duration-[var(--duration-fast)]",
+                  "hover:text-chalk-0",
+                )}
               >
                 {l.label}
               </a>
             ))}
             <a
               href="#contacto"
-              onClick={() => setOpen(false)}
-              className="inline-flex items-center justify-center rounded-md bg-accent text-accent-foreground px-4 py-2 text-sm font-medium"
+              className={clsx(
+                "inline-flex items-center rounded-[var(--radius-pill)]",
+                "bg-lime text-ink-0 px-4 py-2 text-sm font-medium",
+                "transition-transform duration-[var(--duration-fast)]",
+                "hover:-translate-y-[1px]",
+              )}
             >
-              Solicitar acceso anticipado
+              Acceso anticipado
             </a>
-          </div>
+          </nav>
+
+          <button
+            type="button"
+            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={open}
+            className="md:hidden text-chalk-0"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
+      </Container>
+
+      {open && (
+        <div className="md:hidden border-t border-ink-4/60 bg-ink-1">
+          <Container>
+            <div className="py-4 flex flex-col gap-4">
+              {links.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="text-base text-chalk-2 hover:text-chalk-0"
+                >
+                  {l.label}
+                </a>
+              ))}
+              <a
+                href="#contacto"
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center justify-center rounded-[var(--radius-pill)] bg-lime text-ink-0 px-4 py-2 text-sm font-medium"
+              >
+                Acceso anticipado
+              </a>
+            </div>
+          </Container>
         </div>
       )}
     </header>

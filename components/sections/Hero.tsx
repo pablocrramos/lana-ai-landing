@@ -1,113 +1,106 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
-import { buildWaitlistMailto, WHATSAPP_URL } from "@/lib/constants";
+import { Container } from "@/components/layout/Container";
+import { WaitlistForm } from "@/components/forms/WaitlistForm";
+import { WHATSAPP_URL } from "@/lib/constants";
 
 export function Hero() {
-  const [email, setEmail] = useState("");
-
-  const onSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    window.location.href = buildWaitlistMailto(email || undefined);
-  };
-
   return (
     <section
       id="top"
-      className="relative overflow-hidden pt-40 pb-24 md:pt-48 md:pb-32"
+      className="relative overflow-hidden pt-36 pb-[var(--space-section-y)] lg:pt-48 lg:pb-[var(--space-section-y-lg)]"
     >
+      {/* ambient lime glow, top-right */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-40 -right-40 h-[520px] w-[520px] rounded-full blur-3xl opacity-30"
+        className="pointer-events-none absolute -top-40 -right-48 h-[640px] w-[640px] rounded-full blur-[120px] opacity-40"
         style={{
           background:
-            "radial-gradient(closest-side, rgba(182,255,60,0.55), transparent 70%)",
+            "radial-gradient(closest-side, rgba(196,255,62,0.55), transparent 72%)",
         }}
       />
+
+      {/* hairline dataflow */}
       <svg
         aria-hidden
-        className="pointer-events-none absolute inset-0 w-full h-full opacity-[0.08]"
+        className="pointer-events-none absolute inset-0 w-full h-full opacity-[0.12]"
         viewBox="0 0 800 400"
         preserveAspectRatio="none"
       >
         <motion.path
           d="M0,300 C150,260 250,340 400,280 C550,220 650,320 800,260"
-          stroke="var(--accent)"
-          strokeWidth="1.5"
+          stroke="var(--color-lime)"
+          strokeWidth="1"
           fill="none"
           initial={{ pathLength: 0 }}
           animate={{ pathLength: 1 }}
-          transition={{ duration: 2.2, ease: "easeInOut" }}
+          transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
         />
       </svg>
 
-      <div className="relative max-w-content mx-auto px-6">
-        <motion.h1
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.05 }}
-          className="font-display font-bold text-4xl md:text-6xl leading-[1.05] tracking-tight max-w-4xl"
-        >
-          Contabilidad inteligente.{" "}
-          <span className="text-text-muted">Respaldada por expertos,</span>{" "}
-          <span className="text-accent">potenciada por IA.</span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="mt-6 text-lg md:text-xl text-text-muted max-w-2xl"
-        >
-          La contabilidad en México es lenta, manual y propensa a errores.
-          LanaAI lo está cambiando.
-        </motion.p>
-
-        <motion.form
-          onSubmit={onSubmit}
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.25 }}
-          className="mt-10 flex flex-col sm:flex-row gap-3 max-w-xl"
-        >
-          <label htmlFor="hero-email" className="sr-only">
-            Correo electrónico
-          </label>
-          <input
-            id="hero-email"
-            type="email"
-            required
-            placeholder="tu@correo.com"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="flex-1 rounded-md bg-surface border border-border px-4 py-3 text-text placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-accent"
-          />
-          <button
-            type="submit"
-            className="rounded-md bg-accent text-accent-foreground px-6 py-3 font-medium hover:opacity-90 transition"
+      <Container>
+        <div className="relative">
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="flex items-center gap-3 font-mono text-[length:var(--text-eyebrow)] uppercase tracking-[var(--tracking-eyebrow)] text-chalk-2"
           >
-            Quiero acceso anticipado
-          </button>
-        </motion.form>
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-lime" />
+            Pre-lanzamiento · México
+          </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.35 }}
-          className="mt-4 text-sm text-text-muted"
-        >
-          O{" "}
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-text underline decoration-accent underline-offset-4 hover:text-accent"
+          <motion.h1
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-[var(--space-stack-xl)] font-display text-[length:var(--text-h1)] lg:text-[length:var(--text-h1-lg)] leading-[var(--leading-display)] tracking-[var(--tracking-tighter)] text-chalk-0 max-w-5xl"
           >
-            escríbenos por WhatsApp →
-          </a>
-        </motion.p>
-      </div>
+            Contabilidad inteligente.
+            <br />
+            <span className="text-chalk-2">Respaldada por expertos,</span>
+            <br />
+            <em className="italic text-lime">potenciada por IA.</em>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-[var(--space-stack-lg)] max-w-2xl text-[length:var(--text-lead)] leading-[var(--leading-body)] text-chalk-2"
+          >
+            La contabilidad en México es lenta, manual y propensa a errores.
+            LanaAI lo está cambiando.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-[var(--space-stack-xl)] max-w-xl"
+          >
+            <WaitlistForm />
+          </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.45 }}
+            className="mt-[var(--space-stack-md)] text-sm text-chalk-2"
+          >
+            O{" "}
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-chalk-0 underline decoration-lime decoration-2 underline-offset-[6px] hover:text-lime transition-colors"
+            >
+              escríbenos por WhatsApp →
+            </a>
+          </motion.p>
+        </div>
+      </Container>
     </section>
   );
 }
