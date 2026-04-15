@@ -32,12 +32,7 @@ export function Problems() {
     <FadeInOnScroll>
      <SectionHeader
       eyebrow="Por qué existe LanaAI"
-      title={
-       <>
-        Tres fricciones que definen el cierre de mes{" "}
-        <span className="italic text-ink-1">en México.</span>
-       </>
-      }
+      title={<>Tres fricciones que definen el cierre de mes en México.</>}
      />
     </FadeInOnScroll>
 
